@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettle &amp; Ember Coffee Co. | Small-Batch Roasts, Shipped Fresh</title>
+<meta name="description" content="Small-batch coffee roasted in Northern Ontario and shipped within 48 hours of roasting. Shop beans, brew gear and merch.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--ember:#2a1510;--ember-2:#3d2018;--copper:#c8642d;--copper-d:#9c4517;--cream:#f7efe4;--paper:#fffaf3;--ink:#22140f;--muted:#6b5146;--sage:#7d8f6a}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font:1.0625rem/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0 0 .4em;line-height:1.05}
+p{margin:0 0 1em}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.demo{margin:0;background:#000;color:#ddd;font-size:.8rem;text-align:center;padding:5px}
+.ship{margin:0;background:var(--copper-d);color:#fff;text-align:center;font-weight:700;font-size:.9rem;padding:8px 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,250,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ecdcca}
+.hd{display:flex;align-items:center;gap:16px;padding:12px 20px;max-width:1180px;margin:0 auto}
+.logo{font-family:"Fraunces";font-weight:800;font-size:1.35rem;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 65%,#ffb36b 0 18%,var(--copper) 19% 40%,var(--ember) 41%);display:inline-block}
+.hd nav{display:none;gap:22px}.hd nav a{text-decoration:none;font-weight:500}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:99px;border:none;background:var(--ember);color:#fff;font-weight:700}
+.cart-btn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--copper);font-size:.8rem;padding:0 6px}
+.cart-btn.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.12)}}
+.hero{background:var(--ember);color:var(--cream);overflow:hidden;position:relative}
+.hero-in{display:grid;gap:30px;padding:56px 20px 64px;max-width:1180px;margin:0 auto;align-items:center}
+.hero h1{font-size:clamp(2.8rem,10vw,5.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{color:#ffb36b;font-weight:500}
+.hero p{color:#e8d6c4;font-size:1.15rem;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;border:none;font-weight:700;text-decoration:none}
+.btn.cu{background:var(--copper);color:#fff}.btn.cu:hover{background:var(--copper-d)}
+.btn.ol{border:2px solid #e8d6c4;color:var(--cream);background:transparent}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-bag{justify-self:center;width:min(300px,80%);transform:rotate(-6deg)}
+.steam{position:absolute;right:12%;top:10%;width:120px;height:200px;opacity:.25;display:none}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ecdcca;border-bottom:1px solid #ecdcca}
+.trust div{background:var(--cream);padding:18px 16px;text-align:center;font-weight:700;font-size:.95rem}
+.trust small{display:block;font-weight:400;color:var(--muted)}
+.shop{padding:64px 0}
+.shop-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.shop-head h2{font-size:clamp(2rem,6vw,3rem)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #dcc6ad;background:#fff;font-weight:700;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #ecdcca;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(42,21,16,.45)}
+.thumb{aspect-ratio:1;display:grid;place-items:center;background:var(--bg,#f3e6d6);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--ember);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.bag{width:52%;aspect-ratio:.72;border-radius:8px 8px 12px 12px;background:var(--bag,#2a1510);position:relative;box-shadow:inset -10px 0 0 rgba(0,0,0,.12),0 14px 20px -12px rgba(0,0,0,.4)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:rgba(0,0,0,.18);border-radius:8px 8px 0 0}
+.bag::after{content:attr(data-l);position:absolute;left:12%;right:12%;top:38%;background:var(--cream);color:var(--ink);font:800 .62rem/1.2 "Fraunces";text-align:center;padding:8px 4px;border-radius:4px}
+.gear{font-size:3.6rem}
+.info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:1.1rem}
+.notes{font-size:.88rem;color:var(--muted);margin:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.price{font-weight:700}
+.add{min-height:44px;padding:0 14px;border-radius:99px;border:none;background:var(--copper);color:#fff;font-weight:700}
+.add:hover{background:var(--copper-d)}
+.sub{padding:64px 0;background:var(--cream)}
+.sub-in{display:grid;gap:26px;align-items:center}
+.sub h2{font-size:clamp(2rem,6vw,3.2rem)}
+.plans{display:grid;gap:12px}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:18px 20px;border:2px solid transparent}
+.plan.pop{border-color:var(--copper)}
+.plan b{font-family:"Fraunces";font-size:1.3rem}
+.roast{padding:64px 0}
+.meter{display:grid;gap:14px;max-width:680px}
+.meter label{font-weight:700;display:flex;justify-content:space-between}
+.meter input{width:100%;accent-color:var(--copper);min-height:44px}
+.match{margin-top:16px;background:var(--ember);color:var(--cream);border-radius:20px;padding:22px}
+.match b{color:#ffb36b;font-family:"Fraunces";font-size:1.5rem;display:block}
+footer{background:var(--ember);color:#e8d6c4;padding:36px 20px;text-align:center;font-size:.92rem}
+.scrim{position:fixed;inset:0;background:rgba(20,10,6,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible}
+.dr-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #ecdcca}
+.dr-hd h2{font-size:1.5rem;margin:0}
+.x{width:44px;height:44px;border:none;background:var(--cream);border-radius:50%;font-size:1.3rem}
+.freebar{padding:14px 20px;background:var(--cream);font-size:.92rem}
+.freebar .bar{height:8px;background:#e4d2be;border-radius:9px;margin-top:8px;overflow:hidden}
+.freebar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--copper),#ffb36b);transition:width .4s}
+.lines{flex:1;overflow:auto;padding:8px 20px;list-style:none;margin:0}
+.lines li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0e3d3}
+.lines .nm{flex:1;font-weight:700}.lines .nm small{display:block;font-weight:400;color:var(--muted)}
+.qty{display:flex;align-items:center;border:1.5px solid #dcc6ad;border-radius:99px}
+.qty button{width:40px;height:40px;border:none;background:none;font-size:1.1rem}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+.dr-ft{padding:18px 20px;border-top:1px solid #ecdcca;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ember);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:60;transition:transform .3s;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+@media (min-width:640px){.trust{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.hd nav{display:flex}.hero-in{grid-template-columns:1.2fr 1fr;padding:90px 20px}.steam{display:block}.grid{grid-template-columns:repeat(4,1fr);gap:22px}.sub-in{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<p class="demo">Demo concept by Mihir Panchal: a fictional brand. Checkout is disabled.</p>
+<p class="ship">Free shipping in Ontario on orders over $50 · Roasted Mondays &amp; Thursdays</p>
+<header><div class="hd">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Kettle &amp; Ember</a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sub">Subscribe</a><a href="#finder">Roast finder</a></nav>
+  <button class="cart-btn" type="button" data-cart-open aria-label="Open cart">Cart <b data-count>0</b></button>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+  <div>
+    <h1>Coffee worth <em>waking up</em> for.</h1>
+    <p>Small-batch roasts from a 15-kilo drum in Northern Ontario. Every bag ships within 48 hours of roasting, so it lands at your door at its peak.</p>
+    <div class="hero-actions"><a class="btn cu" href="#shop">Shop the roasts</a><a class="btn ol" href="#finder">Find my roast</a></div>
+  </div>
+  <svg class="hero-bag" viewBox="0 0 220 300" aria-hidden="true"><path d="M30 40h160l14 240a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12z" fill="#c8642d"/><path d="M30 40h160l2 34H28z" fill="#9c4517"/><rect x="48" y="110" width="124" height="110" rx="8" fill="#f7efe4"/><text x="110" y="150" font-family="Fraunces,serif" font-weight="800" font-size="20" text-anchor="middle" fill="#2a1510">EMBER</text><text x="110" y="172" font-family="Fraunces,serif" font-size="13" text-anchor="middle" fill="#2a1510">House Espresso</text><circle cx="110" cy="198" r="9" fill="#c8642d"/></svg>
+  <svg class="steam" viewBox="0 0 120 200" aria-hidden="true"><path d="M30 190c-20-40 20-60 0-100s20-60 0-90M70 190c-20-40 20-60 0-100s20-60 0-90" stroke="#ffb36b" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+</div></section>
+<div class="trust"><div>48 h<small>roast to door</small></div><div>Direct trade<small>named farms</small></div><div>Compostable<small>bags &amp; mailers</small></div><div>Canada-wide<small>flat-rate shipping</small></div></div>
+
+<section id="shop" class="shop"><div class="wrap">
+  <div class="shop-head"><h2>The shop</h2>
+    <div class="filters" role="group" aria-label="Filter products"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="coffee">Coffee</button><button aria-pressed="false" data-f="gear">Brew gear</button><button aria-pressed="false" data-f="merch">Merch</button></div>
+  </div>
+  <div class="grid" data-grid></div>
+</div></section>
+
+<section id="sub" class="sub"><div class="wrap sub-in">
+  <div><h2>Never run out. Ever.</h2><p>Pick a cadence, skip or cancel anytime. Subscribers save 15% and get first dibs on micro-lots.</p></div>
+  <div class="plans">
+    <div class="plan"><span><b>Every 2 weeks</b><br>For the daily drinker</span><button class="add" data-add="sub2">Add</button></div>
+    <div class="plan pop"><span><b>Every 4 weeks</b><br>Most popular</span><button class="add" data-add="sub4">Add</button></div>
+  </div>
+</div></section>
+
+<section id="finder" class="roast"><div class="wrap">
+  <h2>Roast finder</h2><p>Slide to taste. We'll match you to a bag.</p>
+  <div class="meter">
+    <label for="r1">Light &amp; fruity <span>Dark &amp; chocolatey</span></label><input id="r1" type="range" min="0" max="100" value="60" data-roast>
+    <label for="r2">Black coffee <span>Lots of milk</span></label><input id="r2" type="range" min="0" max="100" value="40" data-milk>
+  </div>
+  <div class="match" aria-live="polite"><span>Your match</span><b data-match>House Espresso</b><span data-why>Balanced and chocolatey, great black or with a splash.</span><div style="margin-top:14px"><button class="btn cu" data-add-match>Add to cart</button></div></div>
+</div></section>
+
+<footer>Kettle &amp; Ember Coffee Co. is a fictional brand created as a portfolio demo by Mihir Panchal.</footer>
+
+<div class="scrim" data-cart-close></div>
+<aside class="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dr-hd"><h2>Your cart</h2><button class="x" data-cart-close aria-label="Close cart">✕</button></div>
+  <div class="freebar"><span data-free>Add $50.00 for free shipping</span><div class="bar"><i data-freebar></i></div></div>
+  <ul class="lines" data-lines></ul>
+  <div class="dr-ft"><div class="tot"><span>Subtotal</span><span data-total>$0.00</span></div><button class="btn cu" data-checkout>Checkout</button></div>
+</aside>
+<div class="toast" role="status"></div>
+
+<script>
+const P=[
+ {id:'ember',n:'House Espresso',c:'coffee',p:21,notes:'Dark chocolate · molasses',bag:'#2a1510',bg:'#f3e6d6',badge:'Bestseller'},
+ {id:'aurora',n:'Aurora Ethiopia',c:'coffee',p:24,notes:'Blueberry · jasmine · light',bag:'#7a5cc0',bg:'#ece6f7'},
+ {id:'shield',n:'Canadian Shield',c:'coffee',p:22,notes:'Hazelnut · brown sugar · medium',bag:'#3f5d3a',bg:'#e5ecdd'},
+ {id:'nickel',n:'Nickel City Decaf',c:'coffee',p:21,notes:'Cocoa · toffee · swiss water',bag:'#55616b',bg:'#e7eaec'},
+ {id:'pour',n:'Glass Pour-Over Set',c:'gear',p:48,notes:'Dripper, carafe & 100 filters',icon:'⏳',bg:'#f6efe6'},
+ {id:'grinder',n:'Hand Burr Grinder',c:'gear',p:89,notes:'38 mm steel burrs',icon:'⚙️',bg:'#efe9e3',badge:'New'},
+ {id:'mug',n:'Ember Enamel Mug',c:'merch',p:18,notes:'12 oz · campfire-proof',icon:'☕',bg:'#fbe7da'},
+ {id:'toque',n:'Roaster\'s Toque',c:'merch',p:28,notes:'Merino blend · one size',icon:'🧶',bg:'#f1e4df'},
+ {id:'sub2',n:'Subscription · 2 weeks',c:'x',p:36,notes:'2 bags, roaster\'s pick'},
+ {id:'sub4',n:'Subscription · 4 weeks',c:'x',p:36,notes:'2 bags, roaster\'s pick'}];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const cart=JSON.parse(localStorage.getItem('ke-cart')||'{}');
+const money=n=>'$'+n.toFixed(2);
+function card(p){return `<article class="card" data-c="${p.c}"><div class="thumb" style="--bg:${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}${p.bag?`<div class="bag" style="--bag:${p.bag}" data-l="${p.n.toUpperCase()}"></div>`:`<span class="gear" aria-hidden="true">${p.icon}</span>`}</div><div class="info"><h3>${p.n}</h3><p class="notes">${p.notes}</p><div class="row"><span class="price">${money(p.p)}</span><button class="add" data-add="${p.id}" aria-label="Add ${p.n} to cart">Add</button></div></div></article>`}
+$('[data-grid]').innerHTML=P.filter(p=>p.c!=='x').map(card).join('');
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.c===f))});
+function toast(t){const e=$('.toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function render(){localStorage.setItem('ke-cart',JSON.stringify(cart));let n=0,t=0,h='';
+ for(const id in cart){const p=P.find(x=>x.id===id),q=cart[id];n+=q;t+=q*p.p;h+=`<li><span class="nm">${p.n}<small>${money(p.p)}</small></span><span class="qty"><button data-dec="${id}" aria-label="Decrease">−</button><span>${q}</span><button data-inc="${id}" aria-label="Increase">+</button></span></li>`}
+ $('[data-lines]').innerHTML=h||'<li class="empty">Your cart is empty. Go treat yourself.</li>';$('[data-count]').textContent=n;$('[data-total]').textContent=money(t);
+ const left=Math.max(0,50-t);$('[data-free]').textContent=left?`Add ${money(left)} for free shipping`:'🎉 You\'ve unlocked free shipping';$('[data-freebar]').style.width=Math.min(100,t/50*100)+'%'}
+function add(id){cart[id]=(cart[id]||0)+1;render();const b=$('.cart-btn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast(P.find(p=>p.id===id).n+' added')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+ const i=e.target.closest('[data-inc]');if(i){cart[i.dataset.inc]++;render()}
+ const d=e.target.closest('[data-dec]');if(d){const k=d.dataset.dec;if(--cart[k]<=0)delete cart[k];render()}
+ if(e.target.closest('[data-cart-open]')){document.body.classList.add('open');$('.drawer').setAttribute('aria-hidden','false');$('.x').focus()}
+ if(e.target.closest('[data-cart-close]')){document.body.classList.remove('open');$('.drawer').setAttribute('aria-hidden','true')}
+ if(e.target.closest('[data-checkout]'))toast('Demo store: checkout is disabled');
+ if(e.target.closest('[data-add-match]'))add(matchId)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+let matchId='ember';
+function match(){const r=+$('[data-roast]').value,m=+$('[data-milk]').value;
+ const [id,why]=r<35?['aurora','Bright and fruity, best black or as a pour-over.']:r<60?(m>60?['shield','Nutty and sweet, made for a latte.']:['shield','Nutty and smooth, an easy everyday cup.']):(m>50?['ember','Bold enough to punch through lots of milk.']:['ember','Balanced and chocolatey, great black or with a splash.']);
+ matchId=id;$('[data-match]').textContent=P.find(p=>p.id===id).n;$('[data-why]').textContent=why}
+$$('[data-roast],[data-milk]').forEach(i=>i.oninput=match);render();
+</script>
+</body>
+</html>

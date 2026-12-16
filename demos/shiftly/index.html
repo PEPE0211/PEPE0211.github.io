@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftly | Staff Scheduling for Small Businesses</title>
+<meta name="description" content="Build next week's schedule in five minutes. Shift swaps, time-off requests and labour costs in one simple app for restaurants, shops and clinics.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--v:#6d4aff;--v-d:#4f2fe0;--v-l:#efeaff;--ink:#141127;--muted:#5b5875;--line:#e6e3f2;--mint:#16b88a;--peach:#ff8f6b;--sky:#3aa0ff}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font:1.05rem/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{margin:0 0 .45em;line-height:1.08;letter-spacing:-.02em}p{margin:0 0 1em}a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.demo{margin:0;background:var(--ink);color:#ccc;font-size:.8rem;text-align:center;padding:5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;max-width:1160px;margin:0 auto;padding:12px 20px}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}
+.logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--v),var(--sky),var(--mint),var(--v))}
+.hd nav{display:none;gap:24px}.hd nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:none}
+.btn.v{background:var(--v);color:#fff;box-shadow:0 10px 24px -10px var(--v)}.btn.v:hover{background:var(--v-d)}
+.btn.w{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:44px;padding:0 16px}
+.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:radial-gradient(60% 50% at 80% 0%,#e6deff,transparent),radial-gradient(40% 40% at 0% 30%,#dff3ff,transparent)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.9rem;font-weight:500;margin-bottom:18px}
+.pill b{background:var(--v);color:#fff;border-radius:99px;padding:1px 8px;font-size:.78rem}
+.hero h1{font-size:clamp(2.6rem,8vw,4.8rem);font-weight:800;max-width:13em}
+.hero h1 span{background:linear-gradient(90deg,var(--v),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:1.2rem;color:var(--muted);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+.fine{font-size:.88rem;color:var(--muted)}
+.app{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 80px -40px rgba(60,40,160,.45);overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:.92rem;flex-wrap:wrap}
+.app-bar .wk{margin-left:auto;color:var(--muted);font-weight:500}
+.sched{overflow-x:auto}
+.sched table{border-collapse:collapse;min-width:720px;width:100%;font-size:.88rem}
+.sched th,.sched td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:middle}
+.sched th{color:var(--muted);font-weight:500;font-size:.82rem}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:800}
+.sh{display:block;border-radius:8px;padding:5px 8px;font-weight:700;font-size:.8rem;white-space:nowrap}
+.sh.a{background:#efeaff;color:#4b2fd0}.sh.b{background:#ddf6ee;color:#0b7a5b}.sh.c{background:#ffe9e1;color:#b2441f}.sh.off{background:#f3f2f7;color:#77748c}
+.sh.new{animation:pop .5s}@keyframes pop{0%{transform:scale(.6);opacity:0}}
+.app-ft{display:flex;flex-wrap:wrap;gap:10px 24px;padding:12px 16px;font-size:.9rem;color:var(--muted)}
+.app-ft b{color:var(--ink)}
+.logos{padding:36px 0;text-align:center;color:var(--muted)}
+.logos div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;margin-top:10px;font-weight:800;font-size:1.2rem;color:#9b98b3}
+.feat{padding:72px 0;background:#faf9ff}
+.feat h2,.price h2,.faq h2{font-size:clamp(2rem,5vw,3rem);text-align:center}
+.feat .sub,.price .sub{text-align:center;color:var(--muted);max-width:36em;margin:0 auto 36px}
+.fgrid{display:grid;gap:16px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.f .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+.f p{color:var(--muted);margin:0}
+.price{padding:72px 0}
+.toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:30px;font-weight:700}
+.switch{width:60px;height:34px;border-radius:99px;border:none;background:var(--line);position:relative}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s}
+.switch[aria-checked=true]{background:var(--v)}.switch[aria-checked=true]::after{transform:translateX(26px)}
+.save{background:#ddf6ee;color:#0b7a5b;border-radius:99px;padding:2px 10px;font-size:.82rem}
+.tiers{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+.tier{border:1.5px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column}
+.tier.pop{border-color:var(--v);box-shadow:0 30px 60px -30px rgba(109,74,255,.5);position:relative}
+.tier.pop::before{content:"Most popular";position:absolute;top:-13px;left:24px;background:var(--v);color:#fff;font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:99px}
+.amt{font-size:2.8rem;font-weight:800;letter-spacing:-.03em}.amt small{font-size:1rem;color:var(--muted);font-weight:500}
+.tier ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:8px;flex:1}
+.tier li::before{content:"✓ ";color:var(--mint);font-weight:800}
+.faq{padding:72px 0;background:#faf9ff}
+.faq .qs{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px}
+summary{padding:18px 20px;font-weight:700;cursor:pointer;min-height:44px}
+details p{padding:0 20px 18px;margin:0;color:var(--muted)}
+.cta{padding:72px 20px;text-align:center;background:linear-gradient(120deg,var(--v),#3a2bbf 60%,var(--sky));color:#fff}
+.cta h2{font-size:clamp(2rem,6vw,3.4rem)}
+.cta .btn{background:#fff;color:var(--v-d)}
+footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+@media (min-width:760px){.fgrid{grid-template-columns:repeat(3,1fr)}.tiers{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.hd nav{display:flex}.hero{padding:90px 0 50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="demo">Demo concept by Mihir Panchal: Shiftly is a fictional product.</p>
+<header><div class="hd"><a class="logo" href="#"><i aria-hidden="true"></i>Shiftly</a><nav aria-label="Main"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn v sm" href="#pricing">Start free</a></div></header>
+<section class="hero"><div class="wrap">
+  <span class="pill"><b>New</b> Auto-fill a week from last week's pattern</span>
+  <h1>Next week's schedule, <span>done in five minutes.</span></h1>
+  <p class="lede">Shiftly is staff scheduling for restaurants, shops and clinics. Drag shifts, approve swaps from your phone and see labour costs before you publish.</p>
+  <div class="ctas"><a class="btn v" href="#pricing">Start your 14-day trial</a><button class="btn w" type="button" data-autofill>✨ Watch it auto-fill</button></div>
+  <p class="fine">No credit card. Cancel anytime.</p>
+  <div class="app" aria-label="Product preview">
+    <div class="app-bar">📅 Schedule · Front of house<span class="wk">Dec 21 – 27</span></div>
+    <div class="sched"><table>
+      <thead><tr><th scope="col">Team</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+      <tbody data-body></tbody>
+    </table></div>
+    <div class="app-ft"><span>Hours: <b data-hours>0</b></span><span>Labour: <b data-cost>$0</b></span><span>Coverage: <b data-cov>0%</b></span></div>
+  </div>
+</div></section>
+<section class="logos wrap"><p>Loved by 2,000+ small teams (demo copy)</p><div><span>Maple&amp;Co</span><span>Ridge Café</span><span>Lakeside Dental</span><span>Bloom</span><span>Iron Range</span></div></section>
+<section id="features" class="feat"><div class="wrap">
+  <h2>Everything a small team needs. Nothing it doesn't.</h2><p class="sub">Built with managers who were tired of spreadsheets and group texts.</p>
+  <div class="fgrid">
+    <div class="f"><div class="ic" style="background:#efeaff">🧲</div><h3>Drag-and-drop shifts</h3><p>Build the week visually. Conflicts and overtime are flagged before they happen.</p></div>
+    <div class="f"><div class="ic" style="background:#ddf6ee">🔁</div><h3>One-tap shift swaps</h3><p>Staff trade shifts in the app; you approve with a tap. No more group chats.</p></div>
+    <div class="f"><div class="ic" style="background:#ffe9e1">💸</div><h3>Labour cost, live</h3><p>See wages against forecast sales as you schedule. Publish on budget.</p></div>
+    <div class="f"><div class="ic" style="background:#e0f0ff">🌴</div><h3>Time-off requests</h3><p>Requests land in one inbox and block the calendar automatically.</p></div>
+    <div class="f"><div class="ic" style="background:#fff3cf">⏱️</div><h3>Clock-in from phone</h3><p>Geofenced clock-ins sync straight to timesheets for payroll.</p></div>
+    <div class="f"><div class="ic" style="background:#fde4f3">🔔</div><h3>Smart reminders</h3><p>Staff get a nudge before every shift. No-shows drop fast.</p></div>
+  </div>
+</div></section>
+<section id="pricing" class="price"><div class="wrap">
+  <h2>Simple pricing that grows with you</h2><p class="sub">Per location, all staff included.</p>
+  <div class="toggle"><span>Monthly</span><button class="switch" role="switch" aria-checked="false" aria-label="Bill yearly" data-yearly></button><span>Yearly <span class="save">2 months free</span></span></div>
+  <div class="tiers">
+    <div class="tier"><h3>Starter</h3><p class="amt" data-m="0" data-y="0">$0<small>/mo</small></p><ul><li>Up to 8 staff</li><li>Schedules &amp; swaps</li><li>Mobile app</li></ul><a class="btn w" href="#">Get started</a></div>
+    <div class="tier pop"><h3>Team</h3><p class="amt" data-m="39" data-y="32">$39<small>/mo</small></p><ul><li>Unlimited staff</li><li>Labour cost tracking</li><li>Time clock &amp; timesheets</li><li>Payroll export</li></ul><a class="btn v" href="#">Start free trial</a></div>
+    <div class="tier"><h3>Multi-site</h3><p class="amt" data-m="89" data-y="74">$89<small>/mo</small></p><ul><li>Everything in Team</li><li>Up to 5 locations</li><li>Forecasting</li><li>Priority support</li></ul><a class="btn w" href="#">Talk to sales</a></div>
+  </div>
+</div></section>
+<section id="faq" class="faq"><div class="wrap"><h2>Questions</h2><div class="qs">
+  <details open><summary>How long does setup take?</summary><p>Most teams publish their first schedule in under 20 minutes. Import staff from a spreadsheet in one click.</p></details>
+  <details><summary>Do my staff need to pay?</summary><p>Never. Staff use the app free; you pay per location.</p></details>
+  <details><summary>Does it work with my payroll?</summary><p>Export timesheets to the major Canadian payroll providers in CSV.</p></details>
+</div></div></section>
+<section class="cta"><h2>Get your Sundays back.</h2><p>Try Shiftly free for 14 days.</p><a class="btn" href="#pricing">Start free</a></section>
+<footer>Shiftly is a fictional product. Landing page designed &amp; coded by Mihir Panchal.</footer>
+<script>
+const team=[['AL','#6d4aff','Alex',['a','a','off','b','b','c','off']],['JR','#16b88a','Jordan',['b','off','a','a','c','c','b']],['SM','#ff8f6b','Sam',['c','c','b','off','a','a','a']],['PK','#3aa0ff','Priya',['off','b','c','c','off','b','c']],['TD','#e0559b','Taylor',['a','a','a','off','b','off','b']]];
+const L={a:['7–3',8],b:['11–7',8],c:['4–11',7],off:['Off',0]};
+const body=document.querySelector('[data-body]');
+function draw(filled){body.innerHTML=team.map(([i,c,n,s])=>`<tr><td><span class="who"><span class="av" style="background:${c}">${i}</span>${n}</span></td>${s.map((k,d)=>`<td>${filled>d*5+team.findIndex(t=>t[2]===n)||filled>=99?`<span class="sh ${k} ${filled<99?'new':''}">${L[k][0]}</span>`:''}</td>`).join('')}</tr>`).join('');
+ let h=0;const cells=filled>=99?35:Math.min(35,filled);team.forEach(([,, ,s],r)=>s.forEach((k,d)=>{if(filled>=99||filled>d*5+r)h+=L[k][1]}));
+ document.querySelector('[data-hours]').textContent=h;document.querySelector('[data-cost]').textContent='$'+(h*19.5).toLocaleString('en-CA',{maximumFractionDigits:0});document.querySelector('[data-cov]').textContent=Math.round(cells/35*100)+'%'}
+draw(99);
+let t;document.querySelector('[data-autofill]').onclick=()=>{clearInterval(t);let f=0;draw(0);if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(99);return}t=setInterval(()=>{f++;draw(f);if(f>=35){clearInterval(t);draw(99)}},70)};
+const sw=document.querySelector('[data-yearly]');sw.onclick=()=>{const y=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',y);document.querySelectorAll('[data-m]').forEach(p=>p.innerHTML='$'+(y?p.dataset.y:p.dataset.m)+'<small>/mo'+(y&&+p.dataset.y?' billed yearly':'')+'</small>')};
+</script>
+</body>
+</html>
