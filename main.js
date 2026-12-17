@@ -149,6 +149,10 @@
   const ba = $('.ba-frame'), range = $('.ba-range');
   if (ba) {
     range.addEventListener('input', () => ba.style.setProperty('--pos', range.value + '%'));
+    const setPos = v => { range.value = v; ba.style.setProperty('--pos', v + '%'); $$('.ba-jump button').forEach(b => b.classList.toggle('on', +b.dataset.pos === +v)); };
+    $$('.ba-jump button').forEach(b => b.addEventListener('click', () => setPos(+b.dataset.pos)));
+    const hl = n => { ba.classList.toggle('hl', !!n); $$('.mk', ba).forEach(m => m.classList.toggle('on', m.dataset.n === n)); $$('.ba-legend li').forEach(l => l.classList.toggle('on', l.dataset.n === n)); };
+    $$('.ba-legend li').forEach(li => { ['mouseenter', 'focus'].forEach(e => li.addEventListener(e, () => hl(li.dataset.n))); ['mouseleave', 'blur'].forEach(e => li.addEventListener(e, () => hl(null))); li.addEventListener('click', () => hl(li.dataset.n)); });
     if (!reduce) { let shown = false; new IntersectionObserver(([e]) => { if (e.isIntersecting && !shown) { shown = true; let t = 0; const a = () => { t += .02; const v = 50 + Math.sin(t * 3) * 30 * (1 - t); range.value = v; ba.style.setProperty('--pos', v + '%'); if (t < 1) requestAnimationFrame(a); else { range.value = 50; ba.style.setProperty('--pos', '50%'); } }; a(); } }, { threshold: .5 }).observe(ba); }
   }
 

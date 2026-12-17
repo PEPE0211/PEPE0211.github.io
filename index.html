@@ -118,14 +118,26 @@
   <div class="sec-head reveal">
     <p class="eyebrow">// drag the handle</p>
     <h2>Before <span class="arrow">→</span> after</h2>
-    <p>Gloria's Restaurant: two broken links, no tap-to-call, a blocked font. Same restaurant, same warmth, rebuilt.</p>
+    <p>Gloria's Restaurant, audited. Each red circle is a real problem on their current site. The green number on the right is how the rebuild fixes it. Same restaurant, same warmth, none of the friction.</p>
   </div>
   <div class="ba-frame reveal" style="--pos:50%">
     <img src="img/01-desktop.webp" alt="After: the redesigned Gloria's concept" width="1200" height="746" loading="lazy">
-    <div class="ba-before"><img src="img/01-before.webp" alt="Before: the current Gloria's website" width="1200" height="746" loading="lazy"></div>
+    <div class="ba-before"><img src="img/01-before.webp" alt="Before: the current Gloria's website" width="1200" height="746" loading="lazy"><div class="ba-marks" aria-hidden="true"><span class="mk bad" data-n="1" style="left:31.7%;top:25.5%;width:60.8%;height:26%"><i>1</i></span><span class="mk bad" data-n="2" style="left:62%;top:11%;width:31.3%;height:8%"><i>2</i></span><span class="mk bad" data-n="3" style="left:67.5%;top:57.6%;width:23.3%;height:22.1%"><i>3</i></span><span class="mk bad" data-n="4" style="left:35.4%;top:81%;width:26.7%;height:15.4%"><i>4</i></span><span class="mk bad" data-n="5" style="left:6.7%;top:2.4%;width:13.3%;height:9%"><i>5</i></span></div></div>
+    <div class="ba-after-marks" aria-hidden="true"><span class="mk good" data-n="1" style="left:60.3%;top:30%;width:28.4%;height:69.5%"><i>1</i></span><span class="mk good" data-n="2" style="left:80.7%;top:4.8%;width:9.3%;height:7.5%"><i>2</i></span><span class="mk good" data-n="3" style="left:64.3%;top:6.2%;width:6.3%;height:4.3%"><i>3</i></span><span class="mk good" data-n="4" style="left:10%;top:74%;width:46.3%;height:10.7%"><i>4</i></span><span class="mk good" data-n="5" style="left:10.2%;top:4%;width:11%;height:8.8%"><i>5</i></span></div>
     <span class="ba-label l">Before</span><span class="ba-label r">After</span>
     <div class="ba-handle" aria-hidden="true"><span>⟷</span></div>
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider">
+  </div>
+  <div class="ba-legend reveal">
+    <div class="ba-legend-head"><p><span class="dot bad"></span>What the old site got wrong</p><p><span class="dot good"></span>How the rebuild fixes it</p>
+      <div class="ba-jump"><button type="button" data-pos="100">Old site</button><button type="button" data-pos="50">Split</button><button type="button" data-pos="0">New site</button></div></div>
+    <ol>
+    <li data-n="1" tabindex="0"><span class="n">1</span><p class="bad">Hero photo missing: a big empty white box is the first thing visitors see.</p><p class="good">The real crêpe photo, framed as “Today's feature”, with their own stamp.</p></li>
+    <li data-n="2" tabindex="0"><span class="n">2</span><p class="bad">No way to call. The phone number is plain text, and “Order online” is the only action.</p><p class="good">A tap-to-call Order button, with Menu and Directions one tap away.</p></li>
+    <li data-n="3" tabindex="0"><span class="n">3</span><p class="bad">The Catering and Community links lead to 404 pages.</p><p class="good">Catering is a working section, linked right in the nav.</p></li>
+    <li data-n="4" tabindex="0"><span class="n">4</span><p class="bad">Small, centred paragraphs on orange, and the intended web font is blocked, so it falls back.</p><p class="good">Big, left-aligned copy in fonts that actually load, passing WCAG contrast.</p></li>
+    <li data-n="5" tabindex="0"><span class="n">5</span><p class="bad">The gift-card graphic is cropped off the top of the page.</p><p class="good">The logo sits cleanly in a plaque, and the gift card gets its own section.</p></li>
+    </ol>
   </div>
 </section>
 
